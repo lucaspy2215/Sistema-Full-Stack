@@ -1,0 +1,42 @@
+@baseUrl = http://localhost:8080
+@token = eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJsdWNhc0BlbWFpbC5jb20iLCJpYXQiOjE3Nzk4NDIwMjksImV4cCI6MTc3OTkyODQyOX0.ztiJWBnP7jHYh0FEK8vbi0MfifK4ztom28l1yUp_CwA591L4meq_Kwuk8Lnu2yEf
+
+### Registrar usuário
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+    "name": "Lucas",
+    "email": "lucas@email.com",
+    "password": "123456"
+}
+
+###
+
+### Login
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "lucas@email.com",
+    "password": "123456"
+}
+
+###
+
+### Criar tarefa
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "title": "Minha primeira tarefa",
+    "description": "Testando a API",
+    "priority": "HIGH"
+}
+
+###
+
+### Listar tarefas
+GET {{baseUrl}}/api/tasks
+Authorization: Bearer {{token}}
